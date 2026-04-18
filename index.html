@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Manahil Rajpoot | Clinical Nutritionist | BS Human Diet & Nutrition</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0c10;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Dark elegant theme — deep charcoal, rich navy, gold accents */
+    :root {
+      --bg-dark: #0c0f15;
+      --card-bg: #131820;
+      --primary: #d4af37;      /* gold */
+      --primary-dark: #b8962e;
+      --secondary: #2a6f8f;    /* deep teal-blue */
+      --text-light: #f0f3f8;
+      --text-muted: #a6b3c9;
+      --border-dim: #2a2f3a;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff, var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      color: var(--primary);
+      background: none;
+      -webkit-background-clip: unset;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      padding: 0.5rem 1.3rem;
+      border-radius: 40px;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #0c0f15;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #0c0f15;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--secondary);
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-secondary:hover {
+      background: var(--secondary);
+      color: white;
+      border-color: var(--secondary);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 3rem 0 4rem;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      background: rgba(212, 175, 55, 0.15);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero-content .highlight {
+      color: var(--primary);
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin: 1.5rem 0 2rem;
+      max-width: 550px;
+    }
+    .contact-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(42, 111, 143, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.7rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: var(--primary);
+      border: 1px solid var(--border-dim);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .hero-image {
+      flex: 0.9;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5);
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* FEE SECTION — elegant card style */
+    .fee-section {
+      background: linear-gradient(145deg, #10161f, #0c1119);
+      border-radius: 2rem;
+      padding: 1.2rem 2rem;
+      margin: 2rem 0 1rem;
+      border: 1px solid var(--border-dim);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .fee-left {
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .fee-card {
+      background: rgba(212, 175, 55, 0.08);
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      border-left: 3px solid var(--primary);
+      backdrop-filter: blur(4px);
+    }
+    .fee-card strong {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .fee-card span {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-left: 0.5rem;
+    }
+    .fee-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fee-note i {
+      color: var(--primary);
+    }
+    @media (max-width: 700px) {
+      .fee-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .fee-left {
+        gap: 1rem;
+      }
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      border: 1px solid var(--border-dim);
+      transition: all 0.25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.4);
+    }
+    .service-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      color: var(--text-muted);
+    }
+
+    /* Food gallery */
+    .food-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0 3rem;
+    }
+    .gallery-item {
+      border-radius: 1.2rem;
+      overflow: hidden;
+      height: 200px;
+      position: relative;
+      border: 1px solid var(--border-dim);
+      transition: 0.3s;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-item:hover {
+      border-color: var(--primary);
+    }
+
+    /* About section */
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: var(--card-bg);
+      border-radius: 2rem;
+      padding: 3rem;
+      margin: 4rem 0;
+      align-items: center;
+      border: 1px solid var(--border-dim);
+    }
+
+
+    .about-text {
+      flex: 1.5;
+    }
+    .about-text h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+      color: var(--text-muted);
+    }
+    .signature {
+      font-weight: 600;
+      margin-top: 1rem;
+      color: var(--primary);
+    }
+    .about-image {
+      flex: 1;
+      text-align: center;
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+    .about-image img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 1.5rem;
+      border: 2px solid var(--primary);
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0 4rem;
+    }
+    .testimonial-card {
+      background: var(--card-bg);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      flex: 1;
+      min-width: 260px;
+      border: 1px solid var(--border-dim);
+    }
+    .stars {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+    .client-name {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Contact form */
+    .contact-section {
+      background: var(--card-bg);
+      border-radius: 2rem;
+      padding: 3rem;
+      margin: 3rem 0;
+      border: 1px solid var(--border-dim);
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text-light);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-dim);
+      background: #1a1f2a;
+      color: white;
+      font-family: 'Inter', sans-serif;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .contact-info {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+    .info-item i {
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+    .direct-phone {
+      background: rgba(212, 175, 55, 0.1);
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 1rem;
+      border: 1px solid var(--border-dim);
+    }
+
+    /* Footer */
+    footer {
+      background: #07090e;
+      border-top: 1px solid var(--border-dim);
+      padding: 3rem 2rem 2rem;
+      margin-top: 3rem;
+      border-radius: 2rem 2rem 0 0;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-col h4 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .footer-col p, .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+      line-height: 1.8;
+    }
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .social-links a {
+      font-size: 1.2rem;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border-dim);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .about-section {
+        padding: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Manahil <span>Rajpoot</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Food Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Consultation</a></li>
+    </ul>
+    <button class="btn-outline" id="bookBtnNav">Book Appointment</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-leaf"></i> BS Human Diet & Nutrition | Clinical Nutritionist</div>
+      <h1>Manahil Rajpoot<br><span class="highlight">Specialist in Human Diet & Nutrition</span></h1>
+      <p>Evidence-based dietary plans, medical nutrition therapy, and lifestyle coaching to help you achieve optimal health — naturally and sustainably.</p>
+      <div class="contact-phone">
+        <i class="fas fa-phone-alt"></i> <a href="tel:+923054878817" style="color: var(--primary); text-decoration: none;">+92 305 4878817</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-number">500+</div><div>Happy Clients</div></div>
+        <div class="stat"><div class="stat-number">4+</div><div>Years Exp.</div></div>
+        <div class="stat"><div class="stat-number">100%</div><div>Tailored Plans</div></div>
+      </div>
+      <div style="margin-top: 2rem;">
+        <a href="https://wa.me/923054878817" target="_blank" class="btn-primary"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&auto=format" alt="Healthy food bowl">
+    </div>
+  </section>
+
+  <!-- Consultation Fee Section (PROFESSIONALLY CORRECTED) -->
+  <div class="fee-section">
+    <div class="fee-left">
+      <div class="fee-card">
+        <strong><i class="fas fa-calendar-check"></i>Online Consultation</strong>
+        <span>Rs. 2,000</span>
+      </div>
+      <div class="fee-card">
+        <strong><i class="fas fa-clipboard-list"></i> Diet Plan</strong>
+        <span>Rs. 6, 000</span>
+      </div>
+    </div>
+    <div class="fee-note">
+      <i class="fas fa-shield-alt"></i> Personalized plans · Follow-up support · Evidence-based
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2 class="section-title">My Nutrition Services</h2>
+    <div class="section-sub">Science-based, compassionate care tailored to your unique body & goals</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chalkboard-user"></i></div>
+        <h3>Medical Nutrition Therapy</h3>
+        <p>Diabetes, PCOS, thyroid, cholesterol, gut health — customized plans aligned with clinical guidelines.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-weight-scale"></i></div>
+        <h3>Weight Management</h3>
+        <p>Sustainable, non-restrictive approach focusing on metabolic health and long-term habits.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-baby-carriage"></i></div>
+        <h3>Pre & Postnatal Nutrition</h3>
+        <p>Supporting maternal health, lactation, and postpartum recovery with essential nutrients.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+        <h3>Sports & Performance Nutrition</h3>
+        <p>Enhance endurance, recovery, and injury prevention for active individuals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Gallery Section (professional food images) -->
+  <section id="gallery">
+    <h2 class="section-title">Nutritious Creations</h2>
+    <div class="section-sub">Inspiring healthy meals — real food, real results</div>
+    <div class="food-gallery">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&auto=format" alt="Fresh salad bowl"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&auto=format" alt="Balanced meal"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&auto=format" alt="Fruit platter"></div>
+      <div class="gallery-item"><img src="https://th.bing.com/th/id/OIP.fJrYiSwDS35kDT5SbzzjGwHaE8?w=279&h=186&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3"></div>
+    </div>
+  </section>
+
+  <!-- About Manahil Tabassum -->
+  <section id="about" class="about-section">
+    <div class="about-text">
+      <h2>Meet Manahil Rajpoot <i class="fas fa-graduation-cap" style="color: var(--primary);"></i></h2>
+      <p>Manahil holds a Bachelor's degree in Human Diet and Nutrition from a leading university. She combines deep academic knowledge with real-world clinical experience to help clients reverse lifestyle disorders, improve energy, and build healthier relationships with food.</p>
+      <p>Her approach is rooted in empathy, evidence, and practical meal planning — no fad diets, no deprivation. She regularly conducts workshops on mindful eating and has helped hundreds of individuals transform their health.</p>
+      <div class="signature">— Manahil Rajpoot,<br> BS Human Diet & Nutrition</br></div>
+      <div class="direct-phone">
+        <i class="fas fa-mobile-alt"></i> Direct WhatsApp / Call: <a href="tel:+923054878817" style="color: var(--primary); text-decoration: none;">+92 305 4878817</a>
+      </div>
+    </div>
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&auto=format" alt="Nutritionist portrait">
+      <p style="margin-top: 1rem; font-weight: 500;">Registered Nutritionist</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <div>
+    <h2 class="section-title">What Clients Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Manahil’s personalized diet plan helped me reverse my insulin resistance. I feel more energetic than ever! Highly recommended."</p>
+        <div class="client-name">— Sana R.</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Very professional and kind. She explained everything clearly and supported me throughout my weight loss journey. Lost 12 kg healthily."</p>
+        <div class="client-name">— Ahsan M.</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Her advice for gestational diabetes was a lifesaver. My baby and I stayed healthy. Thank you Manahil!"</p>
+        <div class="client-name">— Fatima Z.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact & Appointment Section -->
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">Book Your Consultation</h2>
+    <div class="section-sub">Start your journey toward better health. Fill the form or reach out directly.</div>
+    <form id="appointmentForm" action="mailto:manahilrajpoot442@gmail.com" method="post" enctype="text/plain">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="Full Name" placeholder="e.g., Fatima Ahmed" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="Email" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="Phone Number" placeholder="+92 XXX XXXXXXX" value="+92 305 4878817" readonly style="background:#1a1f2a; color:#d4af37;">
+        </div>
+        <div class="form-group">
+          <label>Preferred Mode</label>
+          <select name="Preferred Mode">
+            <option>Online (WhatsApp)</option>
+            <option>In-Clinic (Bahawalpur)</option>
+            <option>Phone Call</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message / Health Goals</label>
+        <textarea name="Message / Health Goals" rows="3" placeholder="Tell me about your health concerns or goals..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="margin-top: 1rem;"><i class="fas fa-paper-plane"></i> Request Appointment</button>
+    </form>
+    <div class="contact-info">
+      <div class="info-item"><i class="fas fa-phone-alt"></i> <a href="tel:+923054878817" style="color: var(--text-muted); text-decoration: none;">+92 305 4878817</a> (Call / WhatsApp)</div>
+      <div class="info-item"><i class="fas fa-envelope"></i> <a href="mailto:manahilrajpoot442@gmail.com" style="color: var(--text-muted); text-decoration: none;">manahilrajpoot442@gmail.com</a></div>
+      <div class="info-item"><i class="fas fa-map-marker-alt"></i> Bahawalpur, Pakistan (Online worldwide)</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="logo" style="color: white; font-size: 1.5rem;">Manahil <span style="color: var(--primary);">Rajpoot</span></div>
+        <p>BS Human Diet & Nutrition <br>Science-based wellness for everyone.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923054878817" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <p><a href="#">Home</a></p>
+        <p><a href="#services">Services</a></p>
+        <p><a href="#gallery">Food Gallery</a></p>
+        <p><a href="#about">About</a></p>
+        <p><a href="#contact">Consultation</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-phone"></i> <a href="tel:+923054878817" style="color: var(--text-muted); text-decoration: none;">+92 305 4878817</a></p>
+        <p><i class="fas fa-clock"></i> Mon - Sat: 10am - 6pm</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Manahil Rajpoot — BS Human Diet & Nutrition | Empowering healthy lives
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Smooth scroll and booking
+  const bookBtns = document.querySelectorAll('#bookBtnNav');
+  bookBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  // smooth nav links
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href !== '#') {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
